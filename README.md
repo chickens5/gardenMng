@@ -11,7 +11,7 @@ and relies on two relational tables with non-relational features in progress.
 `"axios": "^1.22.0",`
 `"react": "^18.3.1",`
 
-### react modules
+### packages
 "@emotion/react": "^11.14.0",
 "@emotion/styled": "^11.14.1",
 "@mapbox/search-js-react": "^1.6.0",
