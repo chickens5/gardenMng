@@ -1,0 +1,37 @@
+// chickens5: 12/7/26 ~ 1300 |
+package com.org.dbMng.service;
+
+import org.springframework.security.core.userdetails.User.UserBuilder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import com.org.dbMng.domain.AppUser;
+import com.org.dbMng.domain.AppUserRepository;
+
+import java.util.Optional;
+
+@Service
+public class UserDetailsServiceImpl implements UserDetailsService {
+    private final AppUserRepository repository;
+
+    public UserDetailsServiceImpl(AppUserRepository repository) {
+        this.repository = repository;
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        Optional<AppUser> user = repository.findByUsername(username); // check if username exists in database
+        UserBuilder builder = null;
+        if (user.isPresent()) { // username exists in database
+            AppUser currentUser = user.get();
+            builder = org.springframework.security.core.userdetails.User.withUsername(username);
+            builder.password(currentUser.getPassword());
+            builder.roles(currentUser.getRole());
+        } else {
+            throw new UsernameNotFoundException("User not found.");
+        }
+        return builder.build();
+    }
+}

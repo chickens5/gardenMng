@@ -1,0 +1,71 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Build outputs
+target/
+build/
+out/
+*.jar
+*.war
+*.class
+
+# Gradle
+.gradle/
+
+# Secrets & local configs
+.env
+.env.*
+application-local.properties
+application-local.yml
+*.jks
+*.p12
+*.pem
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse / STS
+.settings/
+.project
+.classpath
+.factorypath
+.sts4-cache/
+
+# VS Code
+.vscode/
+
+# Logs & local DBs
+logs/
+*.log
+*.mv.db
+*.trace.db
+
+
+
+
+# dependencies
+./node_modules
+node_modules
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/build
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+Thumb.db
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
